@@ -281,7 +281,7 @@ def build_brand_exceptions_from_accounts(accounts: dict) -> set:
 
         for word in words:
             # Clean the word
-            clean_word = re.sub(r'[^a-zA-Z0-9]', '', word).lower()
+            clean_word = re.sub(r'[^a-zA-Z0-9\u0621-\u064A\u0660-\u0669]', '', word).lower()
             if clean_word and len(clean_word) >= 2:
                 brand_terms.add(clean_word)
 
@@ -1276,7 +1276,7 @@ def check_irrelevance(cid: str, account_name: str) -> dict:
     brand_terms = set()
     words = re.split(r'[\s\-_/&]+', clean_name)
     for word in words:
-        clean_word = re.sub(r'[^a-zA-Z0-9]', '', word).lower()
+        clean_word = re.sub(r'[^a-zA-Z0-9\u0621-\u064A\u0660-\u0669]', '', word).lower()
         # Skip common filler words and short words
         if clean_word and len(clean_word) >= 3 and clean_word not in ['the', 'and', 'apartments', 'at']:
             brand_terms.add(clean_word)
