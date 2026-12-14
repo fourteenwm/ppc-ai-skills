@@ -191,12 +191,14 @@ SELECT
     ad_group_criterion.status,
     metrics.impressions
 FROM keyword_view
-WHERE segments.date DURING LAST_180_DAYS
+WHERE segments.date BETWEEN 'YYYY-MM-DD' AND 'YYYY-MM-DD'
   AND campaign.status = 'ENABLED'
   AND ad_group.status = 'ENABLED'
   AND ad_group_criterion.status = 'ENABLED'
   AND metrics.impressions = 0
 ```
+
+Set the dates to the last 180 days. GAQL has no `LAST_180_DAYS` preset.
 
 **Use for:** Finding dead keywords to clean up, account hygiene
 
